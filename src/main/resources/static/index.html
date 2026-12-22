@@ -1,26 +1,130 @@
-<!DOCTYPE html>
-<html lang="en">
+
 <head>
+  <!-- Basic Configuration -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="theme-color" content="#F4F5F1">
-  <meta name="description"
-content="Connect with people, share posts, discover communities,
-and chat with friends through the Connect social networking platform.">
+  <meta name="color-scheme" content="light dark">
 
-<meta name="robots" content="index, follow">
+  <!-- Primary SEO -->
+  <title>Connect - Social Networking Platform | Connect with People</title>
+
+  <meta name="title" content="Connect - Social Networking Platform">
+
+  <meta name="description"
+    content="Connect with people, share posts, discover communities, follow friends and enjoy real-time messaging on Connect, your social networking platform.">
+
+  <meta name="keywords"
+    content="Connect, social networking platform, social media, online community, messaging platform, social network, share posts, connect with friends, online chat">
+
+  <meta name="author" content="Connect Team">
+  <meta name="application-name" content="Connect">
+  <meta name="language" content="English">
+  <meta name="rating" content="general">
+
+  <!-- Search Engine Indexing -->
+  <meta name="robots"
+    content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+
+  <meta name="googlebot"
+    content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+
+  <link rel="canonical"
+    href="https://connect-static-iota.vercel.app/">
+
+  <!-- Open Graph: Facebook, WhatsApp, LinkedIn -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Connect">
+
+  <meta property="og:title"
+    content="Connect - Social Networking Platform">
+
+  <meta property="og:description"
+    content="Post aloud. Chat closer. Connect with people, share moments and discover your community.">
+
+  <meta property="og:url"
+    content="https://connect-static-iota.vercel.app/">
+
+  <meta property="og:image"
+    content="https://connect-static-iota.vercel.app/img/connect-banner.png">
+
+  <meta property="og:image:secure_url"
+    content="https://connect-static-iota.vercel.app/img/connect-banner.png">
+
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+
+  <meta property="og:image:alt"
+    content="Connect - Social Networking Platform">
+
+  <meta property="og:locale" content="en_US">
+
+  <!-- Twitter / X Social Sharing -->
+  <meta name="twitter:card" content="summary_large_image">
+
+  <meta name="twitter:title"
+    content="Connect - Social Networking Platform">
+
+  <meta name="twitter:description"
+    content="Post aloud. Chat closer. Connect with people, share posts and discover your community.">
+
+  <meta name="twitter:image"
+    content="https://connect-static-iota.vercel.app/img/connect-banner.png">
+
+  <meta name="twitter:image:alt"
+    content="Connect - Social Networking Platform">
+
+  <!-- Browser and Mobile Experience -->
+  <meta name="format-detection" content="telephone=no">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Connect">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+  <!-- Theme: Apply Saved Preference Before Page Paint -->
   <script>
-    // apply the saved (or system) theme before the page paints, so there is no flash
-    try { var t = localStorage.getItem('theme'); if (!t && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark'; if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+    try {
+      var t = localStorage.getItem('theme');
+
+      if (!t && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        t = 'dark';
+      }
+
+      if (t) {
+        document.documentElement.dataset.theme = t;
+      }
+    } catch (e) {}
   </script>
-  <title>Connect</title>
-  <!-- Logo files live in /img. Replace them (same names) to use your own logo. -->
+
+  <!-- Favicon and App Icons -->
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+
+  <!-- Web App Manifest -->
   <link rel="manifest" href="/manifest.webmanifest">
+
+  <!-- Sitemap -->
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+
+  <!-- Structured Data: Website -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Connect",
+    "url": "https://connect-static-iota.vercel.app/",
+    "description": "Connect with people, share posts, discover communities and chat with friends.",
+    "inLanguage": "en"
+  }
+  </script>
+
+  <!-- Main Stylesheet -->
   <link rel="stylesheet" href="/css/style.css">
+
 </head>
+
 <body data-screen="feed">
 
   <!-- shown while the app starts (the free server may need a moment to wake up) -->
