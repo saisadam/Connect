@@ -5,5 +5,5 @@
 // - Frontend hosted separately (for example on Vercel): put your Render address here, for example
 //   apiBase: 'https://my-social-app.onrender.com'   (no slash at the end)
 window.APP_CONFIG = {
-  apiBase: 'https://YOUR-APP-NAME.onrender.com',
+  apiBase: 'https://connect-2l7h.onrender.com/',
 };
