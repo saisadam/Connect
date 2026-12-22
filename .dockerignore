@@ -1,0 +1,77 @@
+target
+.git
+.vscode
+*.zip
+
+
+
+# ==============================
+# Git
+# ==============================
+.git/
+.gitignore
+.gitattributes
+
+# ==============================
+# IDE
+# ==============================
+.idea/
+.vscode/
+*.iml
+
+# ==============================
+# Maven build output
+# ==============================
+target/
+.mvn/wrapper/maven-wrapper.jar
+
+# ==============================
+# Java compiled files
+# ==============================
+*.class
+*.jar
+*.war
+
+# ==============================
+# Environment variables
+# ==============================
+.env
+.env.*
+!.env.example
+application-local.properties
+application-dev.properties
+application-prod.properties
+
+# ==============================
+# Logs
+# ==============================
+*.log
+logs/
+log/
+
+# ==============================
+# OS files
+# ==============================
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ==============================
+# Temporary files
+# ==============================
+*.tmp
+*.bak
+temp/
+tmp/
+
+# ==============================
+# Node.js
+# ==============================
+node_modules/
+
+# ==============================
+# Documentation
+# ==============================
+README.md
+docs/
+
