@@ -1,3 +1,10 @@
+# v8: parent consent instead of the 18+ limit
+
+- No age limit. Users under 18 give a parent's email and need the code sent to the parent
+- The parent email and consent time are saved on the user
+- Google sign-in now only logs in existing accounts, so it cannot skip the consent step
+- Terms and Privacy Policy updated
+
 # v7: policy pages and account deletion
 
 - Pages: /privacy-policy, /terms, /community-guidelines, /contact, /delete-account

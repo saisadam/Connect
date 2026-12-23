@@ -32,6 +32,9 @@ public class PendingSignup {
     private String passwordHash;
     /** BCrypt hash of the one-time code (the code itself is never stored). */
     private String otpHash;
+    /** Set only for users under 18. */
+    private String parentEmail;
+    private String parentOtpHash;
     private int attempts;
     private Instant lastSentAt;
 

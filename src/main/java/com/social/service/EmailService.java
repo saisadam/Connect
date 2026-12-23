@@ -55,6 +55,16 @@ public class EmailService {
                 "If you did not try to sign up, you can ignore this email.", "verification");
     }
 
+    public void sendParentConsentCode(String to, String otp, String childName, String childEmail) {
+        sendCode(to, otp, "Parent consent needed", fromName + ": parent consent code",
+                escape(childName) + " (" + escape(childEmail) + ") is under 18 and wants to join " + fromName
+                        + ", where users share posts and photos, follow each other and chat. We collect their name, "
+                        + "email, date of birth, gender, address and what they post. Give this code to them only if "
+                        + "you are their parent or guardian and you agree. Read the Privacy Policy and Terms on the "
+                        + "Connect website first. To withdraw consent later, write to " + supportEmail + ".",
+                "parent consent");
+    }
+
     public void sendDeletionCode(String to, String otp) {
         sendCode(to, otp, "Confirm account deletion", "Your " + fromName + " account deletion code: " + otp,
                 "Entering this code permanently deletes your account. If you did not ask for this, "

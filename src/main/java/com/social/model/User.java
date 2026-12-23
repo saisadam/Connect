@@ -33,6 +33,9 @@ public class User {
     private String dob;          // yyyy-MM-dd
     private String gender;
     private String address;
+    /** For users who signed up under 18: who consented, and when. */
+    private String parentEmail;
+    private Instant parentConsentAt;
 
     /** Profile picture and banner (stored on ImageKit; the file ids let us delete replaced images). */
     private String avatarUrl;

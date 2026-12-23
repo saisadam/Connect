@@ -300,6 +300,7 @@ function finishAuth(res) {
   me = res.user;
   $('#login-form').reset();
   $('#register-form').reset();
+  toggleParentEmail();
   $('#otp-form').reset();
   showOtpStep(false);
   showTab('login');
@@ -319,6 +320,22 @@ async function handleAuth(path, form) {
 
 let pendingEmail = null;
 let resendTimer = null;
+let needsParent = false;
+
+/** True when the chosen date of birth makes the person younger than 18. */
+function isUnder18(dob) {
+  if (!dob) return false;
+  const [y, m, d] = dob.split('-').map(Number);
+  return new Date(y + 18, m - 1, d) > new Date();
+}
+
+function toggleParentEmail() {
+  const form = $('#register-form');
+  const minor = isUnder18(form.elements.dob.value);
+  $('#parent-email-field').classList.toggle('hidden', !minor);
+  form.elements.parentEmail.required = minor;
+  if (!minor) form.elements.parentEmail.value = '';
+}
 
 function startResendCountdown(seconds = 60) {
   clearInterval(resendTimer);
@@ -346,6 +363,9 @@ function showOtpStep(on) {
     $('#auth-title').textContent = 'Verify your email';
     $('#auth-sub').textContent = 'Enter the 6-digit code we sent to ' + pendingEmail + '.';
     $('#otp-help').textContent = 'The code expires in 10 minutes. Check your spam folder if you cannot find it.';
+    $('#parent-otp-field').classList.toggle('hidden', !needsParent);
+    $('#otp-form').elements.parentOtp.required = needsParent;
+    if (needsParent) $('#auth-sub').textContent += ' Ask your parent for the code sent to them.';
     startResendCountdown();
     $('#otp-form input[name="otp"]').focus();
   } else {
@@ -361,6 +381,7 @@ async function requestSignupCode(form) {
   try {
     await api('/auth/signup/request', 'POST', data);
     pendingEmail = data.email.trim().toLowerCase();
+    needsParent = isUnder18(data.dob);
     showOtpStep(true);
   } catch (e) {
     $('#auth-error').textContent = e.message;
@@ -370,10 +391,11 @@ async function requestSignupCode(form) {
 
 async function verifySignupCode(form) {
   const otp = new FormData(form).get('otp').trim();
+  const parentOtp = new FormData(form).get('parentOtp').trim();
   const btn = form.querySelector('button[type="submit"]');
   btn.disabled = true;
   try {
-    finishAuth(await api('/auth/signup/verify', 'POST', { email: pendingEmail, otp }));
+    finishAuth(await api('/auth/signup/verify', 'POST', { email: pendingEmail, otp, parentOtp }));
   } catch (e) {
     $('#auth-error').textContent = e.message;
   }
@@ -444,6 +466,7 @@ async function init() {
   $('#tab-login').onclick = () => showTab('login');
   $('#tab-register').onclick = () => showTab('register');
   $('#login-form').onsubmit = (e) => { e.preventDefault(); handleAuth('/auth/login', e.target); };
+  $('#register-form').elements.dob.onchange = toggleParentEmail;
   $('#register-form').onsubmit = (e) => { e.preventDefault(); requestSignupCode(e.target); };
   $('#otp-form').onsubmit = (e) => { e.preventDefault(); verifySignupCode(e.target); };
   $('#otp-resend').onclick = resendSignupCode;

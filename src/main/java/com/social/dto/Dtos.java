@@ -27,11 +27,15 @@ public final class Dtos {
             @NotBlank(message = "Please select a gender")
             @Pattern(regexp = "^(Male|Female|Other|Prefer not to say)$", message = "Please select a valid gender")
             String gender,
-            @NotBlank(message = "Address is required") @Size(max = 200) String address) {}
+            @NotBlank(message = "Address is required") @Size(max = 200) String address,
+            /** Needed only when the user is under 18. */
+            @Email(message = "Enter a valid parent email") @Size(max = 120) String parentEmail) {}
 
     public record VerifyRequest(
             @NotBlank @Email String email,
-            @NotBlank @Pattern(regexp = "^[0-9]{6}$", message = "The code has 6 digits") String otp) {}
+            @NotBlank @Pattern(regexp = "^[0-9]{6}$", message = "The code has 6 digits") String otp,
+            /** The code sent to the parent; needed only when the user is under 18. */
+            String parentOtp) {}
 
     public record EmailRequest(@NotBlank @Email String email) {}
 

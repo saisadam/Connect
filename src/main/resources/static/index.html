@@ -190,6 +190,7 @@
           <label>Display name<input name="displayName" maxlength="80" placeholder="Full Name"></label>
           <label>Email<input name="email" type="email" autocomplete="email" placeholder="example@gmail.com" required></label>
           <label>Birth Day<input name="dob" type="date" autocomplete="bday" required></label>
+          <label id="parent-email-field" class="hidden">Parent's email (you are under 18)<input name="parentEmail" type="email" placeholder="parent@example.com"></label>
           <label>Gender
             <select name="gender" required>
               <option value="">Select gender</option>
@@ -211,6 +212,10 @@
           <label>Verification code
             <input name="otp" class="otp-input" inputmode="numeric" autocomplete="one-time-code" maxlength="6"
                    pattern="[0-9]{6}" placeholder="------" required>
+          </label>
+          <label id="parent-otp-field" class="hidden">Parent's code
+            <input name="parentOtp" class="otp-input" inputmode="numeric" maxlength="6"
+                   pattern="[0-9]{6}" placeholder="------">
           </label>
           <button class="btn lg" type="submit">Verify and sign in</button>
           <div class="otp-links">
