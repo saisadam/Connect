@@ -104,6 +104,19 @@ public class RealtimeHandler extends TextWebSocketHandler {
         }
     }
 
+    /** Closes every connection of a user, for example after the account is deleted. */
+    public void disconnect(String userId) {
+        Set<WebSocketSession> set = sessions.get(userId);
+        if (set == null) return;
+        for (WebSocketSession s : Set.copyOf(set)) {
+            try {
+                s.close(CloseStatus.NORMAL);
+            } catch (Exception e) {
+                log.debug("Could not close a session of user {}: {}", userId, e.getMessage());
+            }
+        }
+    }
+
     /** Sends an event to every connected user (used for online / offline changes). */
     public void pushAll(String type, Object data) {
         for (String userId : sessions.keySet()) push(userId, type, data);

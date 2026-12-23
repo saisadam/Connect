@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Account Deletion - Connect</title>
+  <meta name="description" content="Permanently delete your Connect account and data.">
+  <script>
+    try {
+      var t = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : '');
+      if (t) document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/legal.css">
+</head>
+<body class="legal">
+  <header><a class="logo" href="/"><img class="logo-mark" src="/img/logo.svg" alt=""><span>Connect</span></a><a href="/">Back to app</a></header>
+  <main>
+    <h1>Account Deletion</h1>
+    
+
+<p>You can permanently delete your account here. It happens <b>immediately and cannot be undone</b>.</p>
+<h2>What is deleted</h2>
+<ul>
+<li>Your profile, sign-up details, profile photo and banner</li>
+<li>Your posts and their photos, including other people's comments on those posts</li>
+<li>Your comments and likes, followers and following</li>
+<li>Your chats, <b>including the other person's copy of the conversation</b></li>
+<li>Your notifications and the ones you caused</li>
+</ul>
+<p>Contact and grievance messages you sent are kept, as explained in the <a href="/privacy-policy">Privacy Policy</a>.</p>
+<h2>Delete your account</h2>
+<p id="who" class="muted"></p>
+<form id="delete-login" class="form hidden">
+  <p>First log in to the account you want to delete.</p>
+  <label>Username<input name="username" autocomplete="username" required></label>
+  <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+  <button class="btn lg" type="submit">Log in</button>
+</form>
+<div id="delete-start" class="hidden"><button id="send-code" class="btn lg" type="button">Email me a confirmation code</button></div>
+<form id="delete-confirm" class="form hidden">
+  <label>Confirmation code<input name="otp" class="otp-input" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required></label>
+  <label class="agree"><input type="checkbox" required> <span>I understand that my account and data will be permanently deleted.</span></label>
+  <button class="btn lg danger-btn" type="submit">Delete my account forever</button>
+  <button id="resend-code" class="link" type="button">Send a new code</button>
+</form>
+<p id="status" class="status-line" role="status"></p>
+<p class="muted small">Forgot your password or cannot receive the code? Email <a href="mailto:connect.socialnetworkplatform@gmail.com">connect.socialnetworkplatform@gmail.com</a> from your registered address.</p>
+  </main>
+  <footer><nav aria-label="Policies"><a href="/privacy-policy">Privacy Policy</a><a href="/terms">Terms &amp; Conditions</a><a href="/community-guidelines">Community Guidelines</a><a href="/contact">Contact / Grievance</a><a href="/delete-account" aria-current="page">Account Deletion</a></nav></footer>
+  <script src="/config.js"></script>
+  <script src="/js/legal.js"></script>
+</body>
+</html>

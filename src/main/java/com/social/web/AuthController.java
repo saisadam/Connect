@@ -28,6 +28,8 @@ import org.springframework.web.server.ResponseStatusException;
 import java.security.SecureRandom;
 import java.time.Duration;
 import java.time.Instant;
+import java.time.LocalDate;
+import java.time.ZoneId;
 import java.util.Map;
 import java.util.UUID;
 
@@ -76,6 +78,9 @@ public class AuthController {
         }
         if (users.existsByEmail(email)) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Email is already registered");
+        }
+        if (req.dob().plusYears(18).isAfter(LocalDate.now(ZoneId.of("Asia/Kolkata")))) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "You must be 18 or older to use Connect");
         }
         PendingSignup existing = pending.findById(email).orElse(null);
         if (existing != null) requireCooldownOver(existing);

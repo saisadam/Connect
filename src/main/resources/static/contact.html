@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact / Grievance - Connect</title>
+  <meta name="description" content="Send a question or complaint to the Connect team.">
+  <script>
+    try {
+      var t = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : '');
+      if (t) document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/legal.css">
+</head>
+<body class="legal">
+  <header><a class="logo" href="/"><img class="logo-mark" src="/img/logo.svg" alt=""><span>Connect</span></a><a href="/">Back to app</a></header>
+  <main>
+    <h1>Contact / Grievance</h1>
+    
+
+<p>Send us a question or complaint. You do not need an account.</p>
+<div class="officer"><b>Grievance Officer: TC Krishna</b><br>Connect Social Networking Platform<br><a href="mailto:connect.socialnetworkplatform@gmail.com">connect.socialnetworkplatform@gmail.com</a></div>
+<h2>How quickly we act</h2>
+<ul>
+<li>We acknowledge complaints within <b>24 hours</b> and aim to resolve them within <b>7 days</b>.</li>
+<li>Requests to remove unlawful content are handled within <b>36 hours</b>.</li>
+<li>Nude, sexual or morphed images of a person are acted on within <b>2 hours</b>. Also email us directly and write URGENT in the subject.</li>
+</ul>
+<p>If you are not satisfied with the Grievance Officer's decision, you can appeal to the Grievance Appellate Committee at <a href="https://gac.gov.in" rel="noopener">gac.gov.in</a> within 30 days.</p>
+<h2>Send a message</h2>
+<form id="contact-form" class="form">
+  <label>Your name<input name="name" maxlength="60" autocomplete="name" required></label>
+  <label>Your email<input name="email" type="email" maxlength="120" autocomplete="email" required></label>
+  <label>Topic<select name="category" required>
+    <option>Complaint about content or a user</option><option>Privacy or my data</option><option>Account problem</option><option>Copyright</option><option>Other</option>
+  </select></label>
+  <label>Message<textarea name="message" rows="6" minlength="10" maxlength="2000" required></textarea></label>
+  <button class="btn lg" type="submit">Send</button>
+</form>
+<p id="status" class="status-line" role="status"></p>
+  </main>
+  <footer><nav aria-label="Policies"><a href="/privacy-policy">Privacy Policy</a><a href="/terms">Terms &amp; Conditions</a><a href="/community-guidelines">Community Guidelines</a><a href="/contact" aria-current="page">Contact / Grievance</a><a href="/delete-account">Account Deletion</a></nav></footer>
+  <script src="/config.js"></script>
+  <script src="/js/legal.js"></script>
+</body>
+</html>

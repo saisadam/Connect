@@ -1,3 +1,12 @@
+# v7: policy pages and account deletion
+
+- Pages: /privacy-policy, /terms, /community-guidelines, /contact, /delete-account
+- Account deletion confirmed by email code (`/api/account/delete-code`, `/api/account/delete`)
+- Contact form saved in the `grievances` collection and emailed to `SUPPORT_EMAIL`
+  (default connect.socialnetworkplatform@gmail.com)
+- Sign-up now needs age 18+ and acceptance of the terms
+- `static/vercel.json` gives Vercel the short page addresses
+
 # What changed in v6, and where
 
 Java paths are under `src/main/java/com/social`, web paths under `src/main/resources/static`.

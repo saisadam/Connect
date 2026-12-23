@@ -343,3 +343,9 @@ input:focus, textarea:focus, select:focus { outline: none; border-color: var(--a
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .spinner { animation: spin 1.4s linear infinite !important; }
 }
+
+/* terms checkbox and policy links */
+.form label.agree { flex-direction: row; align-items: flex-start; gap: 10px; font-weight: 400; }
+.form label.agree input { width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; }
+.agree a, .legal-links a { color: var(--accent); }
+.legal-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 16px; margin-top: 18px; font-size: .82rem; }

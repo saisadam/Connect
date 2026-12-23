@@ -948,6 +948,10 @@ async function loadProfile(id) {
 
     paint(user);
     box.append(card);
+    if (isMe) {
+      box.append(h('nav', { class: 'legal-links', 'aria-label': 'Help and policies' },
+        [['/privacy-policy', 'Privacy Policy'], ['/terms', 'Terms & Conditions'], ['/community-guidelines', 'Community Guidelines'], ['/contact', 'Contact / Grievance'], ['/delete-account', 'Account Deletion']].map(([href, label]) => h('a', { href }, label))));
+    }
 
     const posts = await api('/users/' + id + '/posts');
     if (seq !== profileSeq) return;
