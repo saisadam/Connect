@@ -189,6 +189,17 @@
           <label>Username<input name="username" autocomplete="username" required minlength="3" maxlength="30" placeholder="letters, numbers and _"></label>
           <label>Display name<input name="displayName" maxlength="60" placeholder="Optional"></label>
           <label>Email<input name="email" type="email" autocomplete="email" required></label>
+          <label>Date of birth<input name="dob" type="date" autocomplete="bday" required></label>
+          <label>Gender
+            <select name="gender" required>
+              <option value="">Select gender</option>
+              <option>Male</option>
+              <option>Female</option>
+              <option>Other</option>
+              <option>Prefer not to say</option>
+            </select>
+          </label>
+          <label>Address<textarea name="address" rows="2" maxlength="200" autocomplete="street-address" required></textarea></label>
           <label>Password<input name="password" type="password" autocomplete="new-password" required minlength="6" placeholder="At least 6 characters"></label>
           <button class="btn lg" type="submit">Send verification code</button>
         </form>
