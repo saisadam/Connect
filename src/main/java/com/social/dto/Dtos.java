@@ -52,6 +52,16 @@ public final class Dtos {
 
     public record MessageRequest(@NotBlank @Size(max = 2000) String text) {}
 
+    public record DeleteAccountRequest(
+            @NotBlank @Pattern(regexp = "^[0-9]{6}$", message = "The code has 6 digits") String otp) {}
+
+    public record ContactRequest(
+            @NotBlank @Size(max = 60) String name,
+            @NotBlank @Email @Size(max = 120) String email,
+            @NotBlank @Pattern(regexp = "^(Complaint about content or a user|Privacy or my data|Account problem|Copyright|Other)$",
+                    message = "Please choose a topic") String category,
+            @NotBlank @Size(min = 10, max = 2000) String message) {}
+
     // ---------- Responses ----------
     public record UserView(String id, String username, String displayName, String bio,
                            String avatarUrl, String bannerUrl,

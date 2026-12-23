@@ -1,0 +1,16 @@
+/* Policy, contact and account deletion pages */
+.legal header, .legal main, .legal footer { max-width: 720px; margin: 0 auto; padding: 16px 20px; }
+.legal header { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.legal header .logo { text-decoration: none; color: var(--ink); }
+.legal a { color: var(--accent); overflow-wrap: anywhere; }
+.legal h1 { font-size: 2rem; margin: 8px 0; }
+.legal h2 { font-size: 1.25rem; margin: 28px 0 8px; }
+.legal li { margin-bottom: 6px; }
+.legal footer { border-top: 1px solid var(--line); margin-top: 32px; padding-bottom: 40px; }
+.legal footer nav { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: .9rem; }
+.legal footer a[aria-current] { color: var(--ink); font-weight: 700; }
+.officer { margin: 16px 0; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.status-line { font-weight: 700; min-height: 1.5em; }
+.status-line.bad { color: var(--danger); }
+.status-line.good { color: var(--mint); }
+.btn.danger-btn { background: var(--danger); border-color: var(--danger); color: var(--on-accent); }
