@@ -47,9 +47,9 @@ h1, h2, h3 { font-family: var(--font-display); margin: 0; line-height: 1.15; }
 .btn.ghost.danger { color: var(--danger); }
 .icon-btn, .theme-toggle { width: 40px; height: 40px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
 .icon-btn:hover, .theme-toggle:hover { background: var(--wash); }
-input, textarea { width: 100%; font-size: 16px; /* 16px stops iPhones zooming into fields */ background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 11px 14px; }
+input, textarea, select { width: 100%; font-size: 16px; /* 16px stops iPhones zooming into fields */ background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 11px 14px; }
 input::placeholder, textarea::placeholder { color: var(--muted); opacity: .8; }
-input:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+input:focus, textarea:focus, select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
 .error { color: var(--danger); min-height: 1.4em; margin: 12px 0 0; font-size: .9rem; font-weight: 600; }
 .link { border: 0; background: none; padding: 4px 0; color: var(--accent); font-weight: 700; }
 .link:disabled { color: var(--muted); cursor: default; }
@@ -105,7 +105,8 @@ input:focus, textarea:focus { outline: none; border-color: var(--accent); box-sh
 .tab.active, .seg button.active { background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
 .form { display: flex; flex-direction: column; gap: 14px; }
 .form label { display: flex; flex-direction: column; gap: 6px; font-weight: 700; font-size: .88rem; }
-.form label input { font-weight: 400; }
+.form label input, .form label select, .form label textarea { font-weight: 400; }
+.form textarea { resize: vertical; }
 .google-box { margin-bottom: 18px; }
 #google-btn { display: flex; justify-content: center; min-height: 44px; }
 .or { display: flex; align-items: center; gap: 12px; margin-top: 16px; color: var(--muted); font-size: .85rem; }

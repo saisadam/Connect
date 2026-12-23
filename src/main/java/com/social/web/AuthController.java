@@ -85,6 +85,9 @@ public class AuthController {
         ps.setUsername(username);
         ps.setDisplayName(req.displayName() == null || req.displayName().isBlank()
                 ? req.username() : req.displayName().trim());
+        ps.setDob(req.dob().toString());
+        ps.setGender(req.gender());
+        ps.setAddress(req.address().trim());
         ps.setPasswordHash(encoder.encode(req.password()));
         issueCode(ps);
         return new MessageResponse("We sent a 6-digit code to " + email);
@@ -140,6 +143,9 @@ public class AuthController {
         u.setEmail(email);
         u.setPassword(ps.getPasswordHash());
         u.setDisplayName(ps.getDisplayName());
+        u.setDob(ps.getDob());
+        u.setGender(ps.getGender());
+        u.setAddress(ps.getAddress());
         u.setEmailVerified(true);
         u = users.save(u);
         pending.delete(ps);

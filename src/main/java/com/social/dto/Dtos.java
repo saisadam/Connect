@@ -2,10 +2,13 @@ package com.social.dto;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Past;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
 import java.time.Instant;
+import java.time.LocalDate;
 
 public final class Dtos {
     private Dtos() {}
@@ -17,7 +20,14 @@ public final class Dtos {
             String username,
             @NotBlank @Email String email,
             @NotBlank @Size(min = 6, max = 100) String password,
-            @Size(max = 60) String displayName) {}
+            @Size(max = 60) String displayName,
+            @NotNull(message = "Date of birth is required")
+            @Past(message = "Date of birth must be in the past")
+            LocalDate dob,
+            @NotBlank(message = "Please select a gender")
+            @Pattern(regexp = "^(Male|Female|Other|Prefer not to say)$", message = "Please select a valid gender")
+            String gender,
+            @NotBlank(message = "Address is required") @Size(max = 200) String address) {}
 
     public record VerifyRequest(
             @NotBlank @Email String email,

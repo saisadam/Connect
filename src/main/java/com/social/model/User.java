@@ -29,6 +29,11 @@ public class User {
     private String displayName;
     private String bio = "";
 
+    /** Private sign-up details: never include these in UserView. */
+    private String dob;          // yyyy-MM-dd
+    private String gender;
+    private String address;
+
     /** Profile picture and banner (stored on ImageKit; the file ids let us delete replaced images). */
     private String avatarUrl;
     private String avatarFileId;

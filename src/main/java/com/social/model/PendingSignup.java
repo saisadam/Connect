@@ -24,6 +24,10 @@ public class PendingSignup {
 
     private String username;
     private String displayName;
+    /** Date of birth as yyyy-MM-dd (text, so time zones can never shift the day). */
+    private String dob;
+    private String gender;
+    private String address;
     /** BCrypt hash of the password the user chose. */
     private String passwordHash;
     /** BCrypt hash of the one-time code (the code itself is never stored). */
